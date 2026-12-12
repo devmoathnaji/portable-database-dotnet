@@ -1,0 +1,18 @@
+# Two databases for local use only. The passwords are for this demo and nothing else.
+services:
+  postgres:
+    image: postgres:17.10
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: Local_dev_only_123
+    ports:
+      - "55432:5432"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-CU8-ubuntu-24.04
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: Local_dev_only_123
+    ports:
+      - "51433:1433"
